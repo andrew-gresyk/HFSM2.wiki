@@ -2,4 +2,4 @@
 
 ### Basic features
 
-- [Transitions within Hierarchy](Basic-Transitions-within-Hierarchy.md)
+- [Transitions within Hierarchy](../wiki/Basic-Transitions-within-Hierarchy.md)
