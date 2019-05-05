@@ -1,5 +1,3 @@
-# Transitions within Hierarchy
-
 **Transitions** in [hfsm.dev](https://hfsm.dev) can be made from any **state** or **region** to any other identified by its **type**.
 
 ## Transitions into States
