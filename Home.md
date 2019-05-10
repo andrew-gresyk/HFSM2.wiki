@@ -14,9 +14,9 @@ Customizable version:
 
 ```cpp
 using M = hfsm2::MachineT<
-              TContext,                // data shared between states and external code
-              Config<>,                // optional: config, see below
-              TPayload                 // optional: transition payload
+              TContext,     // data shared between states and external code
+              Config<>,     // optional: config, see below
+              TPayload      // optional: transition payload
           >;
 ```
 
@@ -24,25 +24,32 @@ using M = hfsm2::MachineT<
 
 ```cpp
 hfsm2::Config<
-    TUtility,                          // optional: customizable Expected Utility Value type (default: float)
-    NMaxPlanTasks,                     // optional: max number of plans' entries across the entire FSM
-                                       //                   (default: 2x number of sub-states in all regions)
-    NMaxSubstitutions = 4              // optional: max number of guard substitutions
+    TUtility,               // optional: customizable Expected Utility Value type (default: float)
+    NMaxPlanTasks,          // optional: max number of plans' entries across the entire FSM
+                            //                   (default: 2x number of sub-states in all regions)
+    NMaxSubstitutions = 4   // optional: max number of guard substitutions
 >
 ```
 
 ## Regions
 
-Abbreviations:
-* H => Head
-* SS => SubStates 
+Default Versions:
 
-| Type | Root | Headless Root | Region | Headless Region | 
+| Type | Root | Region | 
 | - | - | - | - | - |
-| Composite | ```M::Root<H, SS>``` | ```M::PeerRoot<SS>``` | ```M::Composite<H, SS>``` | ```M::CompositePeers<SS>``` |
-| Resumable | ```M::ResumableRoot<H, SS>``` | ```M::ResumablePeerRoot<SS>``` | ```M::Resumable<H, SS>``` | ```M::ResumablePeers<SS>``` |
-| Utilitarian | ```M::UtilitarianRoot<H, SS>``` | ```M::UtilitarianPeerRoot<SS>``` | ```M::Utilitarian<H, SS>``` | ```M::UtilitarianPeers<SS>``` |
-| Orthogonal | ```M::OrthogonalRoot<H, SS>``` | ```M::OrthogonalPeerRoot<SS>``` | ```M::Orthogonal<H, SS>``` | ```M::OrthogonalPeers<SS>``` |
+| Composite | ```M::Root<THeadState, TSubStates>``` | ```M::Composite<THeadState, TSubStates>``` |
+| Resumable | ```M::ResumableRoot<THeadState, TSubStates>``` | ```M::Resumable<THeadState, TSubStates>``` |
+| Utilitarian | ```M::UtilitarianRoot<THeadState, TSubStates>``` | ```M::Utilitarian<THeadState, TSubStates>``` |
+| Orthogonal | ```M::OrthogonalRoot<THeadState, TSubStates>``` | ```M::Orthogonal<THeadState, TSubStates>``` |
+
+Headless Versions:
+
+| Type | Headless Root | Headless Region | 
+| - | - | - | - | - |
+| Composite | ```M::PeerRoot<TSubStates>``` | ```M::CompositePeers<TSubStates>``` |
+| Resumable | ```M::ResumablePeerRoot<TSubStates>``` | ```M::ResumablePeers<TSubStates>``` |
+| Utilitarian | ```M::UtilitarianPeerRoot<TSubStates>``` | ```M::UtilitarianPeers<TSubStates>``` |
+| Orthogonal | ```M::OrthogonalPeerRoot<TSubStates>``` | ```M::OrthogonalPeers<TSubStates>``` |
 
 ### FSM Stucture Declaration
 
@@ -63,10 +70,10 @@ using FSM = M::Root<S(..),
 | Inspect Structure | ```StateID stateId<TState>()```<br>```RegionID regionId<TRegion>()``` |
 | Query State Activity | ```bool isActive<TState>()```<br>```bool isResumable<TState>()```<br>```bool isScheduled<TState>()``` | ```bool isActive(StateID)```<br>```bool isResumable(StateID)```<br>```bool isScheduled(StateID)``` |
 | Initiate Transitions | ```void changeTo<TState>()```<br>```void restart<TState>()```<br>```void resume<TState>()```<br>```void utilize<TState>()```<br>```void schedule<TState>()``` | ```void changeTo(StateID)```<br>```void restart(StateID)```<br>```void resume(StateID)```<br>```void utilize(StateID)```<br>```void schedule(StateID)``` |
-| Initiate Transitions with Payloads | ```void changeTo<TState>(const Payload&)```<br>```void restart<TState>(const Payload&)```<br>```void resume<TState>(const Payload&)```<br>```void utilize<TState>(const Payload&)```<br>```void schedule<TState>(const Payload&)``` | ```void changeTo(StateID, const Payload&)```<br>```void restart(StateID, const Payload&)```<br>```void resume(StateID, const Payload&)```<br>```void utilize(StateID, const Payload&)```<br>```void schedule(StateID, const Payload&)``` |
-| Operations on Payloads | ```void resetStateData<TState>()```<br>```void setStateData<TState>(const Payload&)```<br>```bool isStateDataSet<TState>() const```<br>```const Payload* getStateData<TState>() const``` | ```void resetStateData(StateID)```<br>```void setStateData(StateID, const Payload&)```<br>```bool isStateDataSet(StateID) const```<br>```const Payload* getStateData(StateID) const``` |
-| Debug API | ```const MachineStructure& structure() const```<br>```const MachineActivity& activity()  const``` | |
-| Logger API | ```void attachLogger(LoggerInterface* const)``` | |
+| Initiate Transitions with Payloads | ```void changeTo<TState>(Payload&)```<br>```void restart<TState>(Payload&)```<br>```void resume<TState>(Payload&)```<br>```void utilize<TState>(Payload&)```<br>```void schedule<TState>(Payload&)``` | ```void changeTo(StateID, Payload&)```<br>```void restart(StateID, Payload&)```<br>```void resume(StateID, Payload&)```<br>```void utilize(StateID, Payload&)```<br>```void schedule(StateID, Payload&)``` |
+| Operations on Payloads | ```void resetStateData<TState>()```<br>```void setStateData<TState>(Payload&)```<br>```bool isStateDataSet<TState>()```<br>```const Payload* getStateData<TState>()``` | ```void resetStateData(StateID)```<br>```void setStateData(StateID, Payload&)```<br>```bool isStateDataSet(StateID)```<br>```const Payload* getStateData(StateID)``` |
+| Debug API | ```const MachineStructure& structure()```<br>```const MachineActivity& activity()``` | |
+| Logger API | ```void attachLogger(LoggerInterface*)``` | |
 
 ## States
 
@@ -195,7 +202,7 @@ Used in:
 | Group | Methods | |
 | - | - | - |
 | Inspect Structure | ```StateID stateId<TState>()```<br>```RegionID regionId<TRegion>()``` |
-| Validity | ```explicit operator bool() const``` |
+| Validity | ```explicit operator bool()``` |
 
 ### ```Plan``` Interface
 
