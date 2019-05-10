@@ -56,6 +56,18 @@ using FSM = M::Root<S(..),
 #undef S
 ```
 
+### ```Root<>``` (a.k.a. 'public FSM') API
+
+| Group | Methods | |
+| - | - | - |
+| Inspect Structure | ```StateID stateId<TState>()```<br>```RegionID regionId<TRegion>()``` |
+| Query State Activity | ```bool isActive<TState>()```<br>```bool isResumable<TState>()```<br>```bool isScheduled<TState>()``` | ```bool isActive(StateID)```<br>```bool isResumable(StateID)```<br>```bool isScheduled(StateID)``` |
+| Initiate Transitions | ```void changeTo<TState>()```<br>```void restart<TState>()```<br>```void resume<TState>()```<br>```void utilize<TState>()```<br>```void schedule<TState>()``` | ```void changeTo(StateID)```<br>```void restart(StateID)```<br>```void resume(StateID)```<br>```void utilize(StateID)```<br>```void schedule(StateID)``` |
+| Initiate Transitions with Payloads | ```void changeTo<TState>(const Payload&)```<br>```void restart<TState>(const Payload&)```<br>```void resume<TState>(const Payload&)```<br>```void utilize<TState>(const Payload&)```<br>```void schedule<TState>(const Payload&)``` | ```void changeTo(StateID, const Payload&)```<br>```void restart(StateID, const Payload&)```<br>```void resume(StateID, const Payload&)```<br>```void utilize(StateID, const Payload&)```<br>```void schedule(StateID, const Payload&)``` |
+| Operations on Payloads | ```void resetStateData<TState>()```<br>```void setStateData<TState>(const Payload&)```<br>```bool isStateDataSet<TState>() const```<br>```const Payload* getStateData<TState>() const``` | ```void resetStateData(StateID)```<br>```void setStateData(StateID, const Payload&)```<br>```bool isStateDataSet(StateID) const```<br>```const Payload* getStateData(StateID) const``` |
+| Debug API | ```const MachineStructure& structure() const```<br>```const MachineActivity& activity()  const``` | |
+| Logger API | ```void attachLogger(LoggerInterface* const)``` | |
+
 ## States
 
 ### Overridable ```M::State``` Methods
@@ -129,7 +141,7 @@ struct UserInjection
 
 Used in:
 
-* ```M::State::utility()```
+* ```M::State::utility(Control&)```
 
 | Group | Methods | |
 | - | - | - |
@@ -175,3 +187,20 @@ Used in:
 | Group | Methods |
 | - | - |
 | Cancel In-Flight Transitions | ```void cancel()``` |
+
+## Plans
+
+### ```ConstPlan``` Interface
+
+| Group | Methods | |
+| - | - | - |
+| Inspect Structure | ```StateID stateId<TState>()```<br>```RegionID regionId<TRegion>()``` |
+| Validity | ```explicit operator bool() const``` |
+
+### ```Plan``` Interface
+
+| Group | Methods | |
+| - | - | - |
+| Clear | ```void clear()``` | |
+| Append Transition | ```void add<TOrigin, TDestination>()``` | ```void add(StateID origin, StateID destination)``` |
+| Remove Transition by Index | ```void remove(LongIndex)``` | |
