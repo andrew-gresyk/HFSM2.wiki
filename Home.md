@@ -37,19 +37,19 @@ Default Versions:
 
 | Type | Root | Region | 
 | - | - | - |
-| Composite | ```M::Root<THeadState, TSubStates>``` | ```M::Composite<THeadState, TSubStates>``` |
-| Resumable | ```M::ResumableRoot<THeadState, TSubStates>``` | ```M::Resumable<THeadState, TSubStates>``` |
-| Utilitarian | ```M::UtilitarianRoot<THeadState, TSubStates>``` | ```M::Utilitarian<THeadState, TSubStates>``` |
-| Orthogonal | ```M::OrthogonalRoot<THeadState, TSubStates>``` | ```M::Orthogonal<THeadState, TSubStates>``` |
+| Composite | ```M::Root<THead, TStates>``` | ```M::Composite<THead, TStates>``` |
+| Resumable | ```M::ResumableRoot<THead, TStates>``` | ```M::Resumable<THead, TStates>``` |
+| Utilitarian | ```M::UtilitarianRoot<THead, TStates>``` | ```M::Utilitarian<THead, TStates>``` |
+| Orthogonal | ```M::OrthogonalRoot<THead, TStates>``` | ```M::Orthogonal<THead, TStates>``` |
 
 Headless Versions:
 
 | Type | Headless Root | Headless Region | 
 | - | - | - |
-| Composite | ```M::PeerRoot<TSubStates>``` | ```M::CompositePeers<TSubStates>``` |
-| Resumable | ```M::ResumablePeerRoot<TSubStates>``` | ```M::ResumablePeers<TSubStates>``` |
-| Utilitarian | ```M::UtilitarianPeerRoot<TSubStates>``` | ```M::UtilitarianPeers<TSubStates>``` |
-| Orthogonal | ```M::OrthogonalPeerRoot<TSubStates>``` | ```M::OrthogonalPeers<TSubStates>``` |
+| Composite | ```M::PeerRoot<TStates>``` | ```M::CompositePeers<TStates>``` |
+| Resumable | ```M::ResumablePeerRoot<TStates>``` | ```M::ResumablePeers<TStates>``` |
+| Utilitarian | ```M::UtilitarianPeerRoot<TStates>``` | ```M::UtilitarianPeers<TStates>``` |
+| Orthogonal | ```M::OrthogonalPeerRoot<TStates>``` | ```M::OrthogonalPeers<TStates>``` |
 
 ### FSM Stucture Declaration
 
@@ -71,7 +71,7 @@ using FSM = M::Root<S(..),
 | Query<br>State<br>Activity | ```bool isActive<TState>()```<br>```bool isResumable<TState>()```<br>```bool isScheduled<TState>()``` | ```bool isActive(StateID)```<br>```bool isResumable(StateID)```<br>```bool isScheduled(StateID)``` |
 | Initiate<br>Transitions | ```void changeTo<TState>()```<br>```void restart<TState>()```<br>```void resume<TState>()```<br>```void utilize<TState>()```<br>```void schedule<TState>()``` | ```void changeTo(StateID)```<br>```void restart(StateID)```<br>```void resume(StateID)```<br>```void utilize(StateID)```<br>```void schedule(StateID)``` |
 | Initiate<br>Transitions<br>with<br>Payloads | ```void changeTo<TState>(Payload&)```<br>```void restart<TState>(Payload&)```<br>```void resume<TState>(Payload&)```<br>```void utilize<TState>(Payload&)```<br>```void schedule<TState>(Payload&)``` | ```void changeTo(StateID, Payload&)```<br>```void restart(StateID, Payload&)```<br>```void resume(StateID, Payload&)```<br>```void utilize(StateID, Payload&)```<br>```void schedule(StateID, Payload&)``` |
-| Operations<br>on Payloads | ```void resetStateData<TState>()```<br>```void setStateData<TState>(Payload&)```<br>```bool isStateDataSet<TState>()```<br>```const Payload* getStateData<TState>()``` | ```void resetStateData(StateID)```<br>```void setStateData(StateID, Payload&)```<br>```bool isStateDataSet(StateID)```<br>```const Payload* getStateData(StateID)``` |
+| Operations<br>on Payloads | ```void resetStateData<TState>()```<br>```void setStateData<TState>(Payload&)```<br>```bool isStateDataSet<TState>()```<br>```Payload* getStateData<TState>()``` | ```void resetStateData(StateID)```<br>```void setStateData(StateID, Payload&)```<br>```bool isStateDataSet(StateID)```<br>```Payload* getStateData(StateID)``` |
 | Debug API | ```const MachineStructure& structure()```<br>```const MachineActivity& activity()``` | |
 | Logger API | ```void attachLogger(LoggerInterface*)``` | |
 
@@ -199,8 +199,8 @@ Used in:
 
 ### ```ConstPlan``` Interface
 
-| Group | Methods | |
-| - | - | - |
+| Group | Methods |
+| - | - |
 | Inspect Structure | ```StateID stateId<TState>()```<br>```RegionID regionId<TRegion>()``` |
 | Validity | ```explicit operator bool()``` |
 
@@ -209,5 +209,5 @@ Used in:
 | Group | Methods | |
 | - | - | - |
 | Clear | ```void clear()``` | |
-| Append Transition | ```void add<TOrigin, TDestination>()``` | ```void add(StateID origin, StateID destination)``` |
-| Remove Transition by Index | ```void remove(LongIndex)``` | |
+| Append<br>Transition | ```void add<TOrigin, TDestination>()``` | ```void add(StateID, StateID)``` |
+| Remove<br>Transition | ```void remove(LongIndex)``` | |
