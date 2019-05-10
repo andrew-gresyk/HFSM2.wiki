@@ -36,7 +36,7 @@ hfsm2::Config<
 Default Versions:
 
 | Type | Root | Region | 
-| - | - | - | - | - |
+| - | - | - |
 | Composite | ```M::Root<THeadState, TSubStates>``` | ```M::Composite<THeadState, TSubStates>``` |
 | Resumable | ```M::ResumableRoot<THeadState, TSubStates>``` | ```M::Resumable<THeadState, TSubStates>``` |
 | Utilitarian | ```M::UtilitarianRoot<THeadState, TSubStates>``` | ```M::Utilitarian<THeadState, TSubStates>``` |
@@ -45,7 +45,7 @@ Default Versions:
 Headless Versions:
 
 | Type | Headless Root | Headless Region | 
-| - | - | - | - | - |
+| - | - | - |
 | Composite | ```M::PeerRoot<TSubStates>``` | ```M::CompositePeers<TSubStates>``` |
 | Resumable | ```M::ResumablePeerRoot<TSubStates>``` | ```M::ResumablePeers<TSubStates>``` |
 | Utilitarian | ```M::UtilitarianPeerRoot<TSubStates>``` | ```M::UtilitarianPeers<TSubStates>``` |
@@ -67,11 +67,11 @@ using FSM = M::Root<S(..),
 
 | Group | Methods | |
 | - | - | - |
-| Inspect Structure | ```StateID stateId<TState>()```<br>```RegionID regionId<TRegion>()``` |
-| Query State Activity | ```bool isActive<TState>()```<br>```bool isResumable<TState>()```<br>```bool isScheduled<TState>()``` | ```bool isActive(StateID)```<br>```bool isResumable(StateID)```<br>```bool isScheduled(StateID)``` |
-| Initiate Transitions | ```void changeTo<TState>()```<br>```void restart<TState>()```<br>```void resume<TState>()```<br>```void utilize<TState>()```<br>```void schedule<TState>()``` | ```void changeTo(StateID)```<br>```void restart(StateID)```<br>```void resume(StateID)```<br>```void utilize(StateID)```<br>```void schedule(StateID)``` |
-| Initiate Transitions with Payloads | ```void changeTo<TState>(Payload&)```<br>```void restart<TState>(Payload&)```<br>```void resume<TState>(Payload&)```<br>```void utilize<TState>(Payload&)```<br>```void schedule<TState>(Payload&)``` | ```void changeTo(StateID, Payload&)```<br>```void restart(StateID, Payload&)```<br>```void resume(StateID, Payload&)```<br>```void utilize(StateID, Payload&)```<br>```void schedule(StateID, Payload&)``` |
-| Operations on Payloads | ```void resetStateData<TState>()```<br>```void setStateData<TState>(Payload&)```<br>```bool isStateDataSet<TState>()```<br>```const Payload* getStateData<TState>()``` | ```void resetStateData(StateID)```<br>```void setStateData(StateID, Payload&)```<br>```bool isStateDataSet(StateID)```<br>```const Payload* getStateData(StateID)``` |
+| Inspect<br>Structure | ```StateID stateId<TState>()```<br>```RegionID regionId<TRegion>()``` |
+| Query<br>State<br>Activity | ```bool isActive<TState>()```<br>```bool isResumable<TState>()```<br>```bool isScheduled<TState>()``` | ```bool isActive(StateID)```<br>```bool isResumable(StateID)```<br>```bool isScheduled(StateID)``` |
+| Initiate<br>Transitions | ```void changeTo<TState>()```<br>```void restart<TState>()```<br>```void resume<TState>()```<br>```void utilize<TState>()```<br>```void schedule<TState>()``` | ```void changeTo(StateID)```<br>```void restart(StateID)```<br>```void resume(StateID)```<br>```void utilize(StateID)```<br>```void schedule(StateID)``` |
+| Initiate<br>Transitions<br>with<br>Payloads | ```void changeTo<TState>(Payload&)```<br>```void restart<TState>(Payload&)```<br>```void resume<TState>(Payload&)```<br>```void utilize<TState>(Payload&)```<br>```void schedule<TState>(Payload&)``` | ```void changeTo(StateID, Payload&)```<br>```void restart(StateID, Payload&)```<br>```void resume(StateID, Payload&)```<br>```void utilize(StateID, Payload&)```<br>```void schedule(StateID, Payload&)``` |
+| Operations<br>on Payloads | ```void resetStateData<TState>()```<br>```void setStateData<TState>(Payload&)```<br>```bool isStateDataSet<TState>()```<br>```const Payload* getStateData<TState>()``` | ```void resetStateData(StateID)```<br>```void setStateData(StateID, Payload&)```<br>```bool isStateDataSet(StateID)```<br>```const Payload* getStateData(StateID)``` |
 | Debug API | ```const MachineStructure& structure()```<br>```const MachineActivity& activity()``` | |
 | Logger API | ```void attachLogger(LoggerInterface*)``` | |
 
