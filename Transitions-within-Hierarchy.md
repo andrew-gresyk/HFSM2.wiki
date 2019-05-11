@@ -1,6 +1,6 @@
 **Transitions** in [hfsm.dev](https://hfsm.dev) can be made from any **state** or **region** to any other identified by its **type**.
 
-All external **transitions** are queued up and processed at the end of ```FSM::Root::update()``` call.
+All external **transitions** are queued up and processed at the end of ```M::Root::update()``` call.
 
 ## Transitions into States
 
