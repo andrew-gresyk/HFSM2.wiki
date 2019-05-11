@@ -1,5 +1,7 @@
 **Transitions** in [hfsm.dev](https://hfsm.dev) can be made from any **state** or **region** to any other identified by its **type**.
 
+All external **transitions** are queued up and processed at the end of ```FSM::Root::update()``` call.
+
 ## Transitions into States
 
 The simplest form of **transition** does the following:
@@ -25,6 +27,7 @@ FSM::Instance fsm;
 assert(fsm.isActive<Origin>());
 
 fsm.changeTo<Destination>();
+fsm.update();
 assert(fsm.isActive<Destination>());
 ```
 
@@ -58,6 +61,7 @@ FSM::Instance fsm;
 assert(fsm.isActive<Origin>());
 
 fsm.changeTo<Destination>();
+fsm.update();
 assert(fsm.isActive<Destination>());
 assert(fsm.isActive<SubState1>());
 ```
@@ -76,15 +80,19 @@ All available **transitions** are available on the ```FSM::Instance``` object:
 using M = hfsm2::Machine;
 
 using FSM = M::PeerRoot<
-                struct State_1,
-                struct State_2
+                struct Origin,
+                struct Destination
             >;
 
-struct State_1 : FSM::State {};
-struct State_2 : FSM::State {};
+struct Origin       : FSM::State {};
+struct Destination : FSM::State {};
 
 FSM::Instance fsm;
+assert(fsm.isActive<Origin>());
+
 fsm.changeTo<Destination>(); // external transition
+fsm.update();
+assert(fsm.isActive<Destination>());
 ```
 
 ### Internal Transition Interface
@@ -95,19 +103,25 @@ All available **transitions** are also available on the ```M::*Control``` object
 using M = hfsm2::Machine;
 
 using FSM = M::PeerRoot<
-                struct State_1,
-                struct State_2
+                struct Origin,
+                struct Destination
             >;
 
-struct State_1 : FSM::State {};
-
-struct State_2
+struct Origin
     : FSM::State
 {
     void update(FullControl& control) {
-        control.changeTo<State_1>(); // internal transition
+        control.changeTo<Destination>(); // internal transition
     }
 };
+
+struct Destination : FSM::State {};
+
+FSM::Instance fsm;
+assert(fsm.isActive<Origin>());
+
+fsm.update();
+assert(fsm.isActive<Destination>());
 ```
 
 ---
@@ -148,20 +162,22 @@ using M = hfsm2::Machine;
 
 using FSM = M::PeerRoot<
                 struct State,
-                M::Composite<struct Composite,
+                M::Composite<struct Region,
                     struct Initial,
                     struct Secondary
                 >
             >;
 
 struct State     : FSM::State {};
-struct Composite : FSM::State {};
+struct Region    : FSM::State {};
 struct Initial   : FSM::State {};
 struct Secondary : FSM::State {};
 
 FSM::Instance fsm;
+assert(fsm.isActive<State>());
 
-fsm.changeTo<Composite>();
+fsm.changeTo<Region>();
+fsm.update();
 assert(fsm.isActive<Initial>());
 ```
 
@@ -176,28 +192,34 @@ using M = hfsm2::Machine;
 
 using FSM = M::PeerRoot<
                 struct State,
-                M::Composite<struct Composite,
+                M::Composite<struct Region,
                     struct Initial,
                     struct Secondary
                 >
             >;
 
 struct State     : FSM::State {};
-struct Composite : FSM::State {};
+struct Region    : FSM::State {};
 struct Initial   : FSM::State {};
 struct Secondary : FSM::State {};
 
 FSM::Instance fsm;
+assert(fsm.isActive<State>());
 
 fsm.changeTo<Secondary>();
-assert(fsm.isActive<Initial>());
-
-fsm.changeTo<State>();
-
-fsm.resume<Composite>();
+fsm.update();
 assert(fsm.isActive<Secondary>());
 
-fsm.restart<Composite>();
+fsm.changeTo<State>();
+fsm.update();
+assert(fsm.isActive<State>());
+
+fsm.resume<Region>();
+fsm.update();
+assert(fsm.isActive<Secondary>());
+
+fsm.restart<Region>();
+fsm.update();
 assert(fsm.isActive<Initial>());
 ```
 
@@ -209,39 +231,41 @@ Calling ```utilize()``` into a **region** of any type will:
 * activate the **sub-state** with the highest **utility** score
 
 ```cpp
-    using M = hfsm2::Machine;
+using M = hfsm2::Machine;
 
-    using FSM = M::PeerRoot<
-                    struct State,
-                    M::Composite<struct Region,
-                        struct LowRated,
-                        struct HighRated
-                    >
-                >;
+using FSM = M::PeerRoot<
+                struct State,
+                M::Composite<struct Region,
+                    struct LowRated,
+                    struct HighRated
+                >
+            >;
 
-    struct State     : FSM::State {};
-    struct Region    : FSM::State {};
+struct State     : FSM::State {};
+struct Region    : FSM::State {};
 
-    struct LowRated
-        : FSM::State
-    {
-        float utility(const Control&) {
-            return 0.5f;
-        }
-    };
+struct LowRated
+    : FSM::State
+{
+    float utility(const Control&) {
+        return 0.5f;
+    }
+};
 
-    struct HighRated
-        : FSM::State
-    {
-        float utility(const Control&) {
-            return 2.0f;
-        }
-    };
+struct HighRated
+    : FSM::State
+{
+    float utility(const Control&) {
+        return 2.0f;
+    }
+};
 
-    FSM::Instance fsm;
+FSM::Instance fsm;
+assert(fsm.isActive<State>());
 
-    fsm.utilize<Region>();
-    assert(fsm.isActive<HighRated>());
+fsm.utilize<Region>();
+fsm.update();
+assert(fsm.isActive<HighRated>());
 ```
 
 ---
