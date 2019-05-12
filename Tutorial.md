@@ -13,56 +13,23 @@ struct Context {
 };
 ```
 
-3. For goodness sake, please don't do:
-
-```cpp
-// using namesplace hfsm2;
-```
-
-4. (Optional, recommended) Typedef hfsm2::Machine for convenience:
+3. (Optional, recommended) Typedef hfsm2::Machine for convenience:
 
 ```cpp
 using M = hfsm2::MachineT<Context>;
 ```
 
-5. Declare state machine structure:
+4. Declare state machine structure:
 
-Option 1 - with forward declared states:
-
-```cpp
-struct Off;
-struct On;
-struct Red;
-struct Yellow;
-struct Green;
-struct Done;
-
-using FSM = M::PeerRoot<
-                // initial state
-                Off,
-                // sub-machine region with a head state (On) and and 3 sub-states
-                M::Composite<On,
-                    // initial state of the region, will be activated with the it
-                    Red,
-                    Yellow,
-                    Green
-                >,
-                Done
-            >;
-```
-
-Option 2 - with a helper macro (don't forget to `#undef` it afterwards!):
+States need to be forward declared, e.g. with a magic macro:
 
 ```cpp
 #define S(s) struct s
 
 using FSM = M::PeerRoot<
-                // initial state
-                S(Off),
-                // sub-machine region with a head state (On) and and 3 sub-states
-                M::Composite<S(On),
-                    // initial state of the region, will be activated with the it
-                    S(Red),
+                S(Off),                                // initial top-level state
+                M::Composite<S(On),                    // sub-machine region with a head state (On) and and 3 sub-states
+                    S(Red),                            // initial sub-state of the region
                     S(Yellow),
                     S(Green)
                 >,
@@ -72,87 +39,67 @@ using FSM = M::PeerRoot<
 #undef S
 ```
 
-6. (Optional) Define events to have external code interact with your state machine directly:
+5. (Optional) Define events:
 
 ```cpp
-struct SomeEvent { /* ... */ };
+struct Event {};
 ```
 
-7. Define states and override any or all of the optional state methods:
+6. Define states and override any state methods:
 
 ```cpp
 struct Off
-    // necessary boilerplate!
     : FSM::State
 {
-    // called before state activation, use to re-route transitions
-    void guard(FullControl& control) {
-        // access context data
-        if (control.context().powerOn)
-            // initiate an immediate transition into 'On' region
-            control.changeTo<On>();
+    void entryGuard(FullControl& control) {            // called before state activation, use to re-route transitions
+        if (control.context().powerOn)                 // access shared data
+            control.changeTo<On>();                    // initiate a transition into 'On' region
     }
 };
 
-// region's head state is active for the entire duration of the region being active
 struct On
     : FSM::State
 {
-    // called on state activation
-    void enter(PlanControl& control) {
-        // access the plan for the region
-        auto plan = control.plan();
+    void enter(PlanControl& control) {                 // called on state activation
+        auto plan = control.plan();                    // access the plan for the region
 
-        // sequence plan steps, executed when the previous state succeeds
-        plan.add<Red, Yellow>();
-        plan.add<Yellow, Green>();
-        plan.add<Green, Yellow>();
-        plan.add<Yellow, Red>();
+        plan.append<Red, Yellow>();                    // sequence plan steps, executed when the previous state succeeds
+        plan.append<Yellow, Green>();
+        plan.append<Green, Yellow>();
+        plan.append<Yellow, Red>();
     }
 
-    // called on state deactivation
-    void exit(PlanControl& control) { /* ... */ }
+    void exit(PlanControl& /*control*/) {}             // called on state deactivation
 
-    // called on the successful completion of all plan steps
-    void planSucceeded(FullControl& control) {
-        // we're done here
+    void planSucceeded(FullControl& control) {         // called on the successful completion of all plan steps
         control.changeTo<Done>();
     }
 
-    // called if any of the plan steps fails
-    void planFailed(FullControl& control) { /* ... */ }
+    void planFailed(FullControl& /*control*/) {}       // called if any of the plan steps fails
 };
 
 struct Red
     : FSM::State
 {
-    // called on periodic state machine updates
-    void update(FullControl& control) {
-        // notify successful completion of the plan step
-        // plan will advance to the 'Yellow' state
-        control.succeed();
-    }
+    void update(FullControl& control) {                // called on periodic state machine updates
+        control.succeed();                             // notify successful completion of the plan step
+    }                                                  // plan will advance to the 'Yellow' state
 };
 
 struct Yellow
     : FSM::State
 {
     void update(FullControl& control) {
-        // plan will advance to the 'Green' state on the first entry
-        // and 'Red' state on the second one
-        control.succeed();
+        control.succeed();                             // plan will advance to the 'Green' state on the first entry
+                                                       // and 'Red' state on the second one
     }
 };
 
 struct Green
     : FSM::State
 {
-    // called on external events
-    // it's possible to have multiple 'react()' methods, covering multiple events
-    template <typename TEvent>
-    void react(const TEvent&, FullControl& control) {
-        // can also notify successful completion on external event too
-        control.succeed();
+    void react(const Event&, FullControl& control) {   // called on external events
+        control.succeed();                             // advance to the next plan step
     }
 };
 
@@ -171,32 +118,38 @@ int main() {
 
 ```cpp
     Context context;
-    FSM fsm(context);
-```
-
-10. Kick off periodic updates:
-
-```cpp
     context.powerOn = true;
 
-    // API to check if a state is active
-    while (!fsm.isActive<Green>())
-        fsm.update();
+    FSM fsm{context};
+    assert(fsm.isActive<On>());                        // activated by Off::entryGuard()
+    assert(fsm.isActive<Red>());                       // On's initial sub-state
 ```
 
-11. (Optional) Handle your special events:
+10. Call ```FSM::update()``` for fsm to process transitions:
 
 ```cpp
-    // gentle push for 'Green' state to yield to 'Yellow'
-    machine.react(SomeEvent{});
+    fsm.update();
+    assert(fsm.isActive<Yellow>());                    // 1st setp of On's plan
+
+    fsm.update();
+    assert(fsm.isActive<Green>());                     // 2nd setp of On's plan
 ```
 
-12. Keep updating state machine until it's done:
+11. (Optional) Event reactions also causes transitions getting processed:
 
 ```cpp
-    // more updates
-    while (!fsm.isActive<Off>())
-        fsm.update();
+    fsm.react(Event{});
+    assert(fsm.isActive<Yellow>());                    // 3rd setp of On's plan
+```
+
+12. Keep updating the FSM until it's done:
+
+```cpp
+    fsm.update();
+    assert(fsm.isActive<Red>());                       // 4th setp of On's plan
+
+    fsm.update();
+    assert(fsm.isActive<Done>());                      // activated by On::planSucceeded()
 
     return 0;
 }
