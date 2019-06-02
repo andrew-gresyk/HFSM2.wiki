@@ -81,17 +81,16 @@ using FSM = M::Root<S(..),
 
 | Group | Methods |
 | - | - |
-| Pre-Conditions | ```Config::Utility utility(const Control&)``` |
 | Guards | ```void entryGuard(GuardControl&)```<br>```void exitGuard(GuardControl&)``` |
-| Transition Events | ```void enter(PlanControl&)```<br>```void exit(PlanControl&)``` |
+| Transition Events | ```void enter(PlanControl&)```<br>```void reenter(PlanControl&)```<br>```void exit(PlanControl&)``` |
 | Periodic Updates | ```void update(FullControl&)``` |
 | Event Reactions | ```void react(const TEvent&, FullControl&)``` |
-| Plan Events | ```void planSucceeded(FullControl&)```<br>```void planFailed(FullControl&)``` |
 
 ### Additional Overridable Region Head ```M::State``` Methods
 
 | Group | Methods |
 | - | - |
+| Utility Query | ```Config::Utility utility(const Control&)``` |
 | Plan Events | ```void planSucceeded(FullControl&)```<br>```void planFailed(FullControl&)``` |
 
 ## State Bases
@@ -116,7 +115,7 @@ struct UserState
 
 ```cpp
 struct UserInjection
-    : FSM::Bare
+    : FSM::Injection
 {}
 ```
 
@@ -125,7 +124,7 @@ struct UserInjection
 | Group | Methods |
 | - | - |
 | Guards | ```void preEntryGuard(Context&)```<br>```void preExitGuard(Context&)``` |
-| Bounds | ```void preEnter(Context&)```<br>```void postExit(Context&)``` |
+| Bounds | ```void preEnter(Context&)```<br>```void preReenter(Context&)```<br>```void postExit(Context&)``` |
 | Periodic Updates | ```void preUpdate(Context&)``` |
 | Event Reactions | ```void preReact(const TEvent&, Context&)``` |
 
@@ -162,8 +161,9 @@ Used in:
 
 Used in:
 
-* ```void enter(PlanControl&)```
-* ```void exit(PlanControl&)```
+* ```void State::enter(PlanControl&)```
+* ```void State::reenter(PlanControl&)```
+* ```void State::exit(PlanControl&)```
 
 | Group | Methods | |
 | - | - | - |
@@ -174,10 +174,10 @@ Used in:
 
 Used in:
 
-* ```void update(FullControl&)```
-* ```void react(const TEvent&, FullControl&)```
-* ```void planSucceeded(FullControl&)```
-* ```void planFailed(FullControl&)```
+* ```void State::update(FullControl&)```
+* ```void State::react(const TEvent&, FullControl&)```
+* ```void State::planSucceeded(FullControl&)```
+* ```void State::planFailed(FullControl&)```
 
 | Group | Methods | |
 | - | - | - |
@@ -188,12 +188,13 @@ Used in:
 
 Used in:
 
-* ```void entryGuard(GuardControl&)```
-* ```void exitGuard(GuardControl&)```
+* ```void State::entryGuard(GuardControl&)```
+* ```void State::exitGuard(GuardControl&)```
 
 | Group | Methods |
 | - | - |
-| Cancel In-Flight Transitions | ```void cancel()``` |
+| Query In-Flight Transitions | ```Requests& pendingTransitions()``` |
+| Cancel In-Flight Transitions | ```void cancelPendingTransitions()``` |
 
 ## Plans
 
@@ -209,5 +210,16 @@ Used in:
 | Group | Methods | |
 | - | - | - |
 | Clear | ```void clear()``` | |
-| Append<br>Transition | ```void add<TOrigin, TDestination>()``` | ```void add(StateID, StateID)``` |
 | Remove<br>Transition | ```void remove(LongIndex)``` | |
+
+### ```Plan``` Transition Interface
+
+Queue a transition to ```destination``` state once ```origin``` state invokes ```succeed()```.
+
+| Group | Methods | | |
+| - | - | - | - |
+| Change | ```TaskIndex change<TOrigin, TDestination>()``` | ```TaskIndex change<TOrigin>(StateID)``` | ```TaskIndex change(StateID, StateID)``` |
+| Restart | ```TaskIndex restart<TOrigin, TDestination>()``` | ```TaskIndex restart<TOrigin>(StateID)``` | ```TaskIndex restart(StateID, StateID)``` |
+| Resume | ```TaskIndex resume<TOrigin, TDestination>()``` | ```TaskIndex resume<TOrigin>(StateID)``` | ```TaskIndex resume(StateID, StateID)``` |
+| Utilize | ```TaskIndex utilize<TOrigin, TDestination>()``` | ```TaskIndex utilize<TOrigin>(StateID)``` | ```TaskIndex utilize(StateID, StateID)``` |
+| Schedule | ```TaskIndex schedule<TOrigin, TDestination>()``` | ```TaskIndex schedule<TOrigin>(StateID)``` | ```TaskIndex schedule(StateID, StateID)``` |
