@@ -191,10 +191,11 @@ Used in:
 * ```void State::entryGuard(GuardControl&)```
 * ```void State::exitGuard(GuardControl&)```
 
-| Group | Methods |
-| - | - |
-| Query In-Flight Transitions | ```Requests& pendingTransitions()``` |
-| Cancel In-Flight Transitions | ```void cancelPendingTransitions()``` |
+| Group | Methods | |
+| - | - | - |
+| Query State Changes | ```bool isPendingChange<TState>()```<br>```bool isPendingEnter<TState>()```<br>```bool isPendingExit<TState>()``` | ```bool isPendingChange(StateID)```<br>```bool isPendingEnter(StateID)```<br>```bool isPendingExit(StateID)``` |
+| Query In-Flight Transitions | ```Requests& pendingTransitions()``` | |
+| Cancel In-Flight Transitions | ```void cancelPendingTransitions()``` | |
 
 ## Plans
 
