@@ -134,12 +134,14 @@ assert(fsm.isActive<Destination>());
 * ```restart()```
 * ```resume()``` 
 * ```utilize()```
+* ```randomize()```
 
 And 3 **region** types:
 
 * ```Composite```
 * ```Resumable```
 * ```Utilitarian```
+* ```Random```
 
 ### Default Transition
 
@@ -147,15 +149,16 @@ The way the **default transition** (```changeTo<>()```) works depends on the **r
 
 | region type | meaning of ```changeTo<>()``` |
 | - | - |
-| ```Composite```   | ```restart()``` |
-| ```Resumable```   | ```resume()```  |
-| ```Utilitarian``` | ```utilize()``` |
+| ```Composite```   | ```restart()```	|
+| ```Resumable```   | ```resume()``` 	|
+| ```Utilitarian``` | ```utilize()```	|
+| ```Random```		| ```randomize()``` |
 
-The way the **non-default transitions** (```restart()```, ```resume()``` and ```utilize()```) work does not depend on the **region** type.
+The way the **non-default transitions** (```restart()```, ```resume()```, ```utilize()``` and ```randomize()```) work does not depend on the **region** type.
 
 ### 'Restart' Transition
 
-Calling ```restart()``` into a **region** of any type will activate the **initial state**:
+Calling ```restart()``` into a **region** of any type, or ```changeTo<>()``` into a ```Composite``` region - will activate the **initial state**:
 
 ```cpp
 using M = hfsm2::Machine;
@@ -183,7 +186,7 @@ assert(fsm.isActive<Initial>());
 
 ### 'Resume' Transition
 
-Calling ```resume()``` into a **region** of any type will activate the **initial sub-state** the first time a region is activated.
+Calling ```resume()``` into a **region** of any type, or ```changeTo<>()``` into a ```Resumable``` region - will activate the **initial sub-state** the first time a region is activated.
 
 Resuming a previously activated **region** will activate the previously active **sub-state**:
 
@@ -223,11 +226,11 @@ fsm.update();
 assert(fsm.isActive<Initial>());
 ```
 
-### 'Utility' Transition
+### 'Utility' Transition - Max Score
 
-Calling ```utilize()``` into a **region** of any type will:
+Calling ```utilize()``` into a **region** of any type, or ```changeTo<>()``` into a ```Utilitarian``` region - will:
 
-* for every **sub-state** query its **Expected Utility Score** by calling ```utility()``` method on them, recursively through the entier hierarchy below.
+* for every **sub-state** - query its **Expected Utility Score** by calling ```utility()``` method on them, recursively through the entier hierarchy below.
 * activate the **sub-state** with the highest **utility** score
 
 ```cpp
@@ -247,17 +250,13 @@ struct Region    : FSM::State {};
 struct LowRated
     : FSM::State
 {
-    float utility(const Control&) {
-        return 0.5f;
-    }
+    float utility(const Control&) { return 0.5f; }
 };
 
 struct HighRated
     : FSM::State
 {
-    float utility(const Control&) {
-        return 2.0f;
-    }
+    float utility(const Control&) { return 2.0f; }
 };
 
 FSM::Instance fsm;
@@ -266,6 +265,61 @@ assert(fsm.isActive<State>());
 fsm.utilize<Region>();
 fsm.update();
 assert(fsm.isActive<HighRated>());
+```
+
+### 'Utility' Transition - Ranked Weighted Random
+
+Calling ```randomize()``` into a **region** of any type, or ```changeTo<>()``` into a ```Random``` region - will:
+
+* for every immediate **sub-state** - query its **Rank** by calling ```rank()``` method on them, *no recursion through the hierarchy*.
+* for all the **sub-states** with the **top** rank, recursively query its **Expected Utility Score** by calling ```utility()``` method on them
+* using **utility scores** as relative weights, randomly select and activate a **sub-state**
+
+```cpp
+using M = hfsm2::Machine;
+
+using FSM = M::PeerRoot<
+				struct State,
+				M::Composite<struct Region,
+					struct FilteredOut,
+					struct LowRated,
+					struct HighRated
+				>
+			>;
+
+struct State     : FSM::State {};
+struct Region    : FSM::State {};
+
+struct FilteredOut
+	: FSM::State
+{
+	int8_t rank(const Control&) { return 0; } // filter out using low rank
+
+	float utility(const Control&) { return 0.5f; }
+};
+
+struct LowRated
+	: FSM::State
+{
+	int8_t rank(const Control&) { return 1; }
+
+	float utility(const Control&) { return 0.5f; }
+};
+
+struct HighRated
+	: FSM::State
+{
+	int8_t rank(const Control&) { return 1; }
+
+	float utility(const Control&) { return 2.0f; }
+};
+
+FSM::Instance fsm;
+assert(fsm.isActive<State>());
+
+fsm.randomize<Region>();
+fsm.update();
+assert(fsm.isActive<HighRated>()); // note, it could be LowRated if the PRNG is seeded differently
 ```
 
 ---
