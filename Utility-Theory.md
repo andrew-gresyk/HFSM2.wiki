@@ -229,6 +229,15 @@ void test() {
         { FSM::stateId<U_067>(),        Event::UTILITY },
         { FSM::stateId<U>(),            Event::UTILITY_RESOLUTION, 1 }, // 'U_067' selected
 
+        { FSM::stateId<D>(),            Event::UTILITY },
+        { FSM::stateId<D_Filtered>(),   Event::RANK }, // will be filtered out, score not checked
+        { FSM::stateId<D_010>(),        Event::RANK },
+        { FSM::stateId<D_090>(),        Event::RANK },
+
+        { FSM::stateId<D_010>(),        Event::UTILITY },
+        { FSM::stateId<D_090>(),        Event::UTILITY },
+        { FSM::stateId<D>(),            Event::RANDOM_RESOLUTION, 2 }, // 'D_090' selected
+
         { FSM::stateId<O>(),            Event::UTILITY },
         { FSM::stateId<O_0>(),          Event::UTILITY },
         { FSM::stateId<O_1>(),          Event::UTILITY },
