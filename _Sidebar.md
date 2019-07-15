@@ -1,6 +1,6 @@
 # Documentation
 
-- [API Cheat Sheet](../API-Cheat-Sheet)
+- [API Cheat Sheet](../wiki/API-Cheat-Sheet)
 - [Tutorial](../wiki/Tutorial)
 
 ## Basic features
