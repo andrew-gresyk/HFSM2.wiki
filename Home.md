@@ -9,4 +9,5 @@
 
 ## Advanced features
 
+- [Plans](../wiki/Plans)
 - [Utility Theory](../wiki/Utility-Theory)
