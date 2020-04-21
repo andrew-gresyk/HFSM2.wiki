@@ -279,39 +279,39 @@ Calling ```randomize()``` into a **region** of any type, or ```changeTo<>()``` i
 using M = hfsm2::Machine;
 
 using FSM = M::PeerRoot<
-				struct State,
-				M::Composite<struct Region,
-					struct FilteredOut,
-					struct LowRated,
-					struct HighRated
-				>
-			>;
+                struct State,
+                M::Composite<struct Region,
+                    struct FilteredOut,
+                    struct LowRated,
+                    struct HighRated
+                >
+            >;
 
-struct State     : FSM::State {};
-struct Region    : FSM::State {};
+struct State  : FSM::State {};
+struct Region : FSM::State {};
 
 struct FilteredOut
-	: FSM::State
+    : FSM::State
 {
-	int8_t rank(const Control&) { return 0; } // filter out using low rank
+    int8_t rank(const Control&) { return 0; } // filter out using low rank
 
-	float utility(const Control&) { return 0.5f; }
+    float utility(const Control&) { return 0.5f; }
 };
 
 struct LowRated
-	: FSM::State
+    : FSM::State
 {
-	int8_t rank(const Control&) { return 1; }
+    int8_t rank(const Control&) { return 1; }
 
-	float utility(const Control&) { return 0.5f; }
+    float utility(const Control&) { return 0.5f; }
 };
 
 struct HighRated
 	: FSM::State
 {
-	int8_t rank(const Control&) { return 1; }
+    int8_t rank(const Control&) { return 1; }
 
-	float utility(const Control&) { return 2.0f; }
+    float utility(const Control&) { return 2.0f; }
 };
 
 FSM::Instance fsm;
@@ -327,3 +327,9 @@ assert(fsm.isActive<HighRated>()); // note, it could be LowRated if the PRNG is 
 ## FSM Initialization
 
 Upon initialization, [hfsm.dev](https://hfsm.dev) performs **default transition** into the root region.
+
+## See Also
+
+[snippets/wiki_transitions-within-hierarchy.cpp](https://github.com/andrew-gresyk/HFSM2/blob/master/examples/snippets/wiki_transitions-within-hierarchy.cpp)<br>
+[test/test_internal_transitions.cpp](https://github.com/andrew-gresyk/HFSM2/blob/master/test/test_internal_transitions.cpp)<br>
+[test/test_resume.cpp](https://github.com/andrew-gresyk/HFSM2/blob/master/test/test_resume.cpp)
