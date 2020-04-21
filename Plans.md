@@ -357,3 +357,9 @@ assert(fsm.isActive<SubTask_1>());
 fsm.update();
 assert(fsm.isActive<End>());
 ```
+
+## See Also
+
+[snippets/wiki_plans.cpp](https://github.com/andrew-gresyk/HFSM2/blob/master/examples/snippets/wiki_plans.cpp)
+
+[test/test_plans.cpp](https://github.com/andrew-gresyk/HFSM2/blob/master/test/test_plans.cpp)
