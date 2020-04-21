@@ -38,4 +38,4 @@ struct State2
 
 ## See Also
 
-[test_access.cpp](../../blob/master/test/test_access.cpp)
+[test_access.cpp](https://github.com/andrew-gresyk/HFSM2/blob/master/test/test_access.cpp)
