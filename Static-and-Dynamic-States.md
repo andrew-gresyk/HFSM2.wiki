@@ -52,4 +52,4 @@ struct Dynamic
 
 ## See Also
 
-[test_dynamic.cpp](../../blob/master/test/test_dynamic.cpp)
+[test_dynamic.cpp](https://github.com/andrew-gresyk/HFSM2/blob/master/test/test_dynamic.cpp)
