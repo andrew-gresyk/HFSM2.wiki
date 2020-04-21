@@ -49,3 +49,7 @@ struct Dynamic
     machine.update();              // Dynamic::Dynamic()
 }                                  // Dynamic::~Dynamic(), Static::~Static()
 ```
+
+## See Also
+
+[test_dynamic.cpp](../../blob/master/test/test_dynamic.cpp)
