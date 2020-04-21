@@ -248,3 +248,11 @@ void test() {
     logger.assertSequence(reference);
 }
 ```
+
+## See Also
+
+[snippets/wiki_utility-theory.cpp](https://github.com/andrew-gresyk/HFSM2/blob/master/examples/snippets/wiki_utility-theory.cpp)
+
+[test/test_utility_regions.cpp](https://github.com/andrew-gresyk/HFSM2/blob/master/test/test_utility_regions.cpp)
+
+[test/test_utilize.cpp](https://github.com/andrew-gresyk/HFSM2/blob/master/test/test_utilize.cpp)
