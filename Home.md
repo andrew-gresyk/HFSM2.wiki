@@ -6,6 +6,7 @@
 ## Basic features
 
 - [Transitions within Hierarchy](../wiki/Transitions-within-Hierarchy)
+- [Static and Dynamic States](../wiki/Static-and-Dynamic-States)
 
 ## Advanced features
 
