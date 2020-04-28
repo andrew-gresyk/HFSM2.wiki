@@ -13,3 +13,7 @@
 
 - [Plans](../wiki/Plans)
 - [Utility Theory](../wiki/Utility-Theory)
+
+# Development
+
+- [Planned Features](../wiki/Planned-Features)
