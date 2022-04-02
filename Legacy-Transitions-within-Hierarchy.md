@@ -149,10 +149,10 @@ The way the **default transition** (```changeTo<>()```) works depends on the **r
 
 | region type | meaning of ```changeTo<>()``` |
 | - | - |
-| ```Composite```   | ```restart()```	|
-| ```Resumable```   | ```resume()``` 	|
-| ```Utilitarian``` | ```utilize()```	|
-| ```Random```		| ```randomize()``` |
+| ```Composite```   | ```restart()```    |
+| ```Resumable```   | ```resume()```     |
+| ```Utilitarian``` | ```utilize()```    |
+| ```Random```        | ```randomize()``` |
 
 The way the **non-default transitions** (```restart()```, ```resume()```, ```utilize()``` and ```randomize()```) work does not depend on the **region** type.
 
@@ -307,7 +307,7 @@ struct LowRated
 };
 
 struct HighRated
-	: FSM::State
+    : FSM::State
 {
     int8_t rank(const Control&) { return 1; }
 

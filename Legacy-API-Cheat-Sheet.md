@@ -19,15 +19,15 @@ using M = hfsm2::MachineT<
 ## ```Config<>```
 
 ```cpp
-hfsm2::Config				// All the following are optional:
-	::ContextT<T>			// Context, data shared between states and external code
-	::RankT<T>				// Rank type, for weighted-random utility selector (default: int8_t)
-	::UtilityT<T>			// Expected Utility Value type (default: float)
-	::RandomT<T>			// PRNG for ranked weighted-random utility selector
-							//	   (default: XoShiRo256Plus (64bit), XoShiRo128Plus (64bit))
-	::PayloadT<T>			// Transition payload type
-	::SubstitutionLimitN<N>	// Max number of transition substitutions in guards (default: 4)
-	::TaskCapacityN<>		// Max number of tasks in all plans (default: 2x sub-state count)
+hfsm2::Config                	// All the following are optional:
+    ::ContextT<T>            	// Context, data shared between states and external code
+    ::RankT<T>                	// Rank type, for weighted-random utility selector (default: int8_t)
+    ::UtilityT<T>            	// Expected Utility Value type (default: float)
+    ::RandomT<T>            	// PRNG for ranked weighted-random utility selector
+                            	//       (default: XoShiRo256Plus (64bit), XoShiRo128Plus (64bit))
+    ::PayloadT<T>            	// Transition payload type
+    ::SubstitutionLimitN<N>    	// Max number of transition substitutions in guards (default: 4)
+    ::TaskCapacityN<>        	// Max number of tasks in all plans (default: 2x sub-state count)
 ```
 
 # Regions
