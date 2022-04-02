@@ -13,8 +13,8 @@
 1. Enable serialization support
 
     ```cpp
-    #define FFSM2_ENABLE_SERIALIZATION
-    #include <ffsm2/machine.hpp>
+    #define HFSM2_ENABLE_SERIALIZATION
+    #include <hfsm2/machine.hpp>
     ```
 
 ## [Instance Methods](../wiki/Basic-Instance-Methods)

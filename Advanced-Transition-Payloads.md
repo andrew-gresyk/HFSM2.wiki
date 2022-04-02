@@ -16,10 +16,10 @@
 1. Set payload type:
 
     ```cpp
-    using Config = ffsm2::Config
+    using Config = hfsm2::Config
                         ::PayloadT<T>;
 
-    using M = ffsm2::MachineT<Config>;
+    using M = hfsm2::MachineT<Config>;
     ```
 
 ## Instance and `FullControl` / `GuardControl` methods

@@ -11,8 +11,8 @@
 1. Enable transition history support:
 
     ```cpp
-    #define FFSM2_ENABLE_TRANSITION_HISTORY
-    #include <ffsm2/machine.hpp>
+    #define HFSM2_ENABLE_TRANSITION_HISTORY
+    #include <hfsm2/machine.hpp>
     ```
 
 ## [Instance Methods](../wiki/Basic-Instance-Methods)

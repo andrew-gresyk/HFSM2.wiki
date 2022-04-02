@@ -1,16 +1,16 @@
 # Instance Configuration
 
-1. FSM instance is configured by defining `Config` type, and passing it into `ffsm2::MachineT<TConfig>`:
+1. FSM instance is configured by defining `Config` type, and passing it into `hfsm2::MachineT<TConfig>`:
 
     ```cpp
-    using Config = ffsm2::Config;
-    using M = ffsm2::MachineT<Config>;
+    using Config = hfsm2::Config;
+    using M = hfsm2::MachineT<Config>;
     ```
 
-1. Multiple `ffsm2::Config` sub-types can be combined together:
+1. Multiple `hfsm2::Config` sub-types can be combined together:
 
     ```cpp
-    using Config = ffsm2::Config
+    using Config = hfsm2::Config
                         ::ContextT<TC>
                         ::ManualActivation
                         ::PayloadT<TP>;

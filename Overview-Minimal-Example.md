@@ -8,16 +8,16 @@
 
 ```cpp
 #include <assert.h>
-#include <ffsm2/machine.hpp>
+#include <hfsm2/machine.hpp>
 
 struct Context {
     bool on = false;
 };
 
-using Config = ffsm2::Config
+using Config = hfsm2::Config
                     ::ContextT<Context&>;
 
-using M = ffsm2::MachineT<Config>;
+using M = hfsm2::MachineT<Config>;
 
 using FSM = M::PeerRoot<
                 struct Off,

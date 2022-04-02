@@ -21,8 +21,8 @@
 1. Enable plan support
 
     ```cpp
-    #define FFSM2_ENABLE_PLANS
-    #include <ffsm2/machine.hpp>
+    #define HFSM2_ENABLE_PLANS
+    #include <hfsm2/machine.hpp>
     ```
 
 ## [Instance Configuration](../wiki/Configuration-Instance)
@@ -30,10 +30,10 @@
 1. Set maximum number of tasks across all plans of the FSM instance
 
     ```cpp
-    using Config = ffsm2::Config
+    using Config = hfsm2::Config
                         ::TaskCapacityN<N>;
 
-    using M = ffsm2::MachineT<Config>;
+    using M = hfsm2::MachineT<Config>;
     ```
 
 ## [Control](../wiki/Basic-Controls) Methods

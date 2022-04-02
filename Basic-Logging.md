@@ -11,13 +11,13 @@
 1. Enable logging support:
 
     ```cpp
-    #define FFSM2_ENABLE_LOG_INTERFACE
+    #define HFSM2_ENABLE_LOG_INTERFACE
     ```
 
 1. Log **all** state methods, not just the user-overriden ones:
 
     ```cpp
-    #define FFSM2_ENABLE_VERBOSE_DEBUG_LOG
+    #define HFSM2_ENABLE_VERBOSE_DEBUG_LOG
     ```
 
 ## `LoggerInterface`

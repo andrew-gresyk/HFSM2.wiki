@@ -1,6 +1,6 @@
 # FSMs as Class Members
 
-1. The main goal here is to avoid `#include <ffsm2/machine.hpp>` in the class header, thus reducing the build times.
+1. The main goal here is to avoid `#include <hfsm2/machine.hpp>` in the class header, thus reducing the build times.
 
 ## .hpp
 
@@ -25,14 +25,14 @@ private:
 
 ```cpp
 #include "actor.hpp"
-#include <ffsm2/machine.hpp>
+#include <hfsm2/machine.hpp>
 
 namespace actor_fsm {
 
-    using Config = ffsm2::Config
+    using Config = hfsm2::Config
                         ::ContextT<Actor::Context&>;
 
-    using M = ffsm2::MachineT<Config>;
+    using M = hfsm2::MachineT<Config>;
 
     #define S(s) struct s
     using FSM = M::PeerRoot<
@@ -52,7 +52,7 @@ namespace actor_fsm {
 }
 
 Actor::Actor() {
-    //ffsm2::StaticPrintConstT<sizeof(actor_fsm::FSM::Instance)> dummy;
+    //hfsm2::StaticPrintConstT<sizeof(actor_fsm::FSM::Instance)> dummy;
     static_assert(sizeof(actor_fsm::FSM::Instance) <= sizeof(FsmHost), "");
 
     new (&_fsmHost) actor_fsm::FSM::Instance{_context};

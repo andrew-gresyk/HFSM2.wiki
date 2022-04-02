@@ -4,8 +4,8 @@
 
     ```cpp
     struct Context {};
-    using Config = ffsm2::Config::ContextT<Context&>;
-    using M = ffsm2::MachineT<Config>;
+    using Config = hfsm2::Config::ContextT<Context&>;
+    using M = hfsm2::MachineT<Config>;
     ```
 
 ## Tests
@@ -17,10 +17,10 @@
 1. Set context type (can be a value, a reference or a pointer):
 
     ```cpp
-    using Config = ffsm2::Config
+    using Config = hfsm2::Config
                         ::ContextT<TContext>;
 
-    using M = ffsm2::MachineT<Config>;
+    using M = hfsm2::MachineT<Config>;
     ```
 
 ## [Instance Methods](../wiki/Basic-Instance-Methods)

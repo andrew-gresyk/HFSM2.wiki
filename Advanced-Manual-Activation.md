@@ -11,10 +11,10 @@
 1. Enable manual activation:
 
     ```cpp
-    using Config = ffsm2::Config
+    using Config = hfsm2::Config
                         ::ManualActivation;
                         
-    using M = ffsm2::MachineT<Config>;
+    using M = hfsm2::MachineT<Config>;
     ```
 
 ## [Instance Methods](../wiki/Basic-Instance-Methods)
