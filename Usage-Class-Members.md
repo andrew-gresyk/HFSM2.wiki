@@ -11,19 +11,19 @@
 
 class Actor {
 public:
-	struct alignas(std::max_align_t) FsmHost {
-		char buffer[104]; // the size is hand-adjusted
-	};
+    struct alignas(std::max_align_t) FsmHost {
+        char buffer[104]; // the size is hand-adjusted
+    };
 
 public:
-	Actor();
-	~Actor();
+    Actor();
+    ~Actor();
 
-	void turnOn();
-	bool isOn() const;
+    void turnOn();
+    bool isOn() const;
 
 private:
-	FsmHost _fsmHost;
+    FsmHost _fsmHost;
 };
 ```
 
@@ -59,26 +59,26 @@ fsm(const Actor::FsmHost& fsmHost) { return *reinterpret_cast<const FSM::Instanc
 }
 
 Actor::Actor() {
-	//hfsm2::StaticPrintConstT<alignof(actor_fsm::FSM::Instance)> alignment;
-	static_assert(alignof(actor_fsm::FSM::Instance) <= alignof(FsmHost),
-				  "Uncomment the line above to find out the alignment of the `FsmHost` needed");
+    //hfsm2::StaticPrintConstT<alignof(actor_fsm::FSM::Instance)> alignment;
+    static_assert(alignof(actor_fsm::FSM::Instance) <= alignof(FsmHost),
+                  "Uncomment the line above to find out the alignment of the `FsmHost` needed");
 
-	//hfsm2::StaticPrintConstT<sizeof(actor_fsm::FSM::Instance)> size;
-	static_assert(sizeof(actor_fsm::FSM::Instance) <= sizeof(FsmHost),
-				  "Uncomment the line above to find out the size of the `FsmHost` needed");
+    //hfsm2::StaticPrintConstT<sizeof(actor_fsm::FSM::Instance)> size;
+    static_assert(sizeof(actor_fsm::FSM::Instance) <= sizeof(FsmHost),
+                  "Uncomment the line above to find out the size of the `FsmHost` needed");
 
-	new (&_fsmHost) actor_fsm::FSM::Instance{*this};
+    new (&_fsmHost) actor_fsm::FSM::Instance{*this};
 }
 
 Actor::~Actor() {
-	hfsm2::destroy(actor_fsm::fsm(_fsmHost));
+    hfsm2::destroy(actor_fsm::fsm(_fsmHost));
 }
 
 void Actor::turnOn() {
-	actor_fsm::fsm(_fsmHost).immediateChangeTo<actor_fsm::On>();
+    actor_fsm::fsm(_fsmHost).immediateChangeTo<actor_fsm::On>();
 }
 
 bool Actor::isOn() const {
-	return actor_fsm::fsm(_fsmHost).isActive<actor_fsm::On>();
+    return actor_fsm::fsm(_fsmHost).isActive<actor_fsm::On>();
 }
 ```
