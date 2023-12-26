@@ -2,26 +2,32 @@
 
 1. The main goal here is to avoid `#include <hfsm2/machine.hpp>` in the class header, thus reducing the build times.
 
-## .hpp
+## `actor.hpp`
 
 ```cpp
+#pragma once
+
+#include <cstddef> // max_align_t
+
 class Actor {
 public:
-    using FsmHost = char[32]; // the size is hand-adjusted
-
-    struct Context { /* .. */ };
+	struct alignas(std::max_align_t) FsmHost {
+		char buffer[104]; // the size is hand-adjusted
+	};
 
 public:
-    Actor();
-    ~Actor();
+	Actor();
+	~Actor();
+
+	void turnOn();
+	bool isOn() const;
 
 private:
-    Context _context;
-    FsmHost _fsmHost;
+	FsmHost _fsmHost;
 };
 ```
 
-## .cpp
+## `actor.cpp`
 
 ```cpp
 #include "actor.hpp"
@@ -29,36 +35,50 @@ private:
 
 namespace actor_fsm {
 
-    using Config = hfsm2::Config
-                        ::ContextT<Actor::Context&>;
+using Config = hfsm2::Config
+                    ::ContextT<Actor&>;
 
-    using M = hfsm2::MachineT<Config>;
+using M = hfsm2::MachineT<Config>;
 
-    #define S(s) struct s
-    using FSM = M::PeerRoot<
-                    S(Off),
-                    S(On)
-                >;
-    #undef S
+#define S(s) struct s
+using FSM = M::PeerRoot<
+                S(Off),
+                S(On)
+            >;
+#undef S
 
-    struct Off : FSM::State { /* .. */ };
-    struct On  : FSM::State { /* .. */ };
+struct Off : FSM::State {};
+struct On  : FSM::State {};
 
-    FSM::Instance&
-    fsm(Actor::FsmHost& fsmHost) {
-        return *reinterpret_cast<FSM::Instance*>(&fsmHost);
-    }
+FSM::Instance&
+fsm(      Actor::FsmHost& fsmHost) { return *reinterpret_cast<      FSM::Instance*>(&fsmHost); }
+
+const FSM::Instance&
+fsm(const Actor::FsmHost& fsmHost) { return *reinterpret_cast<const FSM::Instance*>(&fsmHost); }
 
 }
 
 Actor::Actor() {
-    //hfsm2::StaticPrintConstT<sizeof(actor_fsm::FSM::Instance)> dummy;
-    static_assert(sizeof(actor_fsm::FSM::Instance) <= sizeof(FsmHost), "");
+	//hfsm2::StaticPrintConstT<alignof(actor_fsm::FSM::Instance)> alignment;
+	static_assert(alignof(actor_fsm::FSM::Instance) <= alignof(FsmHost),
+				  "Uncomment the line above to find out the alignment of the `FsmHost` needed");
 
-    new (&_fsmHost) actor_fsm::FSM::Instance{_context};
+	//hfsm2::StaticPrintConstT<sizeof(actor_fsm::FSM::Instance)> size;
+	static_assert(sizeof(actor_fsm::FSM::Instance) <= sizeof(FsmHost),
+				  "Uncomment the line above to find out the size of the `FsmHost` needed");
+
+	new (&_fsmHost) actor_fsm::FSM::Instance{*this};
 }
 
 Actor::~Actor() {
-    actor_fsm::fsm(_fsmHost).~RC_();
+	hfsm2::destroy(actor_fsm::fsm(_fsmHost));
+}
+
+void Actor::turnOn() {
+	actor_fsm::fsm(_fsmHost).immediateChangeTo<actor_fsm::On>();
+}
+
+bool Actor::isOn() const {
+	return actor_fsm::fsm(_fsmHost).isActive<actor_fsm::On>();
 }
 ```
