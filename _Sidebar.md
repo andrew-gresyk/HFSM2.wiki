@@ -10,12 +10,12 @@
 
 ## Basic Features
 
-- [Context](../wiki/Basic-Context)
-- [Transitions](../wiki/Basic-Transitions)
-- [Instance Methods](../wiki/Basic-Instance-Methods)
-- [State Methods](../wiki/Basic-State-Methods)
-- [Controls](../wiki/Basic-Controls)
-- [Logging](../wiki/Basic-Logging)
+- [Context](../wiki/Context)
+- [Transitions](../wiki/Transitions)
+- [Instance Methods](../wiki/Instance-Methods)
+- [State Methods](../wiki/State-Methods)
+- [Controls](../wiki/Controls)
+- [Logging](../wiki/Logging)
 
 ## Advanced Features
 
