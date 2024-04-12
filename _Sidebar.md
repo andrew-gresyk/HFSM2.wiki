@@ -6,7 +6,7 @@
 ## Configuration
 
 - [Feature Macros](../wiki/Configuration-Feature-Macros)
-- [Instance Configuration](../wiki/Configuration-Instance)
+- [Instance Configuration](../wiki/Instance-Configuration)
 
 ## Basic Features
 
