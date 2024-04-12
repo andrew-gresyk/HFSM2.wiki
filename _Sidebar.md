@@ -1,11 +1,11 @@
 # Overview
 
-- [Minimal Example](../wiki/Overview-Minimal-Example)
-- [Extended Tutorial](../wiki/Overview-Extended-Tutorial)
+- [Minimal Example](../wiki/Minimal-Example)
+- [Extended Tutorial](../wiki/Extended-Tutorial)
 
 ## Configuration
 
-- [Feature Macros](../wiki/Configuration-Feature-Macros)
+- [Feature Macros](../wiki/Feature-Macros)
 - [Instance Configuration](../wiki/Instance-Configuration)
 
 ## Basic Features
