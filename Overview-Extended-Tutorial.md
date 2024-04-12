@@ -16,7 +16,7 @@
 1. Include HFSM2 header:
 
     ```cpp
-    #include <hfsm2/machine_dev.hpp>
+    #include <hfsm2/machine.hpp>
     ```
 
 1. Define [interface class](../wiki/Basic-Context) between the state machine and its host
