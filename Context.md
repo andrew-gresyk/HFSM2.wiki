@@ -1,5 +1,3 @@
-# Context
-
 1. Context is a user-defined type, for sharing data between user scope, and state methods.
 
     ```cpp
@@ -12,7 +10,7 @@
 
 - [test_contexts](../blob/master/test/test_contexts.cpp)
 
-## [Instance Configuration](../wiki/Configuration-Instance)
+## [Instance Configuration](../wiki/Instance-Configuration)
 
 1. Set context type (can be a value, a reference or a pointer):
 
@@ -23,7 +21,7 @@
     using M = hfsm2::MachineT<Config>;
     ```
 
-## [Instance Methods](../wiki/Basic-Instance-Methods)
+## [Instance Methods](../wiki/Instance-Methods)
 
 |Method|Description|
 |-|-|
