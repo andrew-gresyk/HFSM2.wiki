@@ -1,5 +1,3 @@
-# Extended Tutorial
-
 ## Tests
 
 - [wiki_tutorial](../blob/master/test/wiki_tutorial.cpp)
