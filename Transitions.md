@@ -1,4 +1,4 @@
-1. [Transition](../wiki/Basic-Transitions) methods are available on:
+1. [Transition](../wiki/Transitions) methods are available on:
 
     - FSM instance: `Root` and `PeerRoot`
     - Controls: `FullControl` and `GuardControl`
