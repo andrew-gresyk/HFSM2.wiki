@@ -1,5 +1,3 @@
-# State Methods
-
 1. All state methods are optional
 
 1. All state methods take three different types of **control**s, each of which has different allowed functionality on it.
