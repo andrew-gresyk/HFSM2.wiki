@@ -30,10 +30,34 @@
     Config::ManualActivation
     ```
 
+1. Change [event processing order](../wiki/Advanced-Event-Processing-Order)
+
+    ```cpp
+    Config::BottomUpReactions
+    ```
+
 1. Set [transition](../wiki/Basic-Transitions) destination substitution limit
 
     ```cpp
     Config::SubstitutionLimitN<>
+    ```
+
+1. Set `Rank` type for [utility theory](../wiki/Advanced-Utility-Theory) transitions
+
+    ```cpp
+    Config::RankT<>
+    ```
+
+1. Set `Utility` type for [utility theory](../wiki/Advanced-Utility-Theory) transitions
+
+    ```cpp
+    Config::UtilityT<>
+    ```
+
+1. Provide custom RNG for [utility theory](../wiki/Advanced-Utility-Theory) transitions
+
+    ```cpp
+    Config::RandomT<>
     ```
 
 1. Set maximum number of tasks across all [plans](../wiki/Advanced-Plans) of the FSM instance
@@ -42,7 +66,7 @@
     Config::TaskCapacityN<uint16_t>
     ```
 
-1. Enable [transition](../wiki/Basic-Transitions) [payloads](../wiki/Advanced-Transition-Payloads) (if not `void`)
+1. Enable [transition](../wiki/Basic-Transitions) [payloads](../wiki/Advanced-Transition-Payloads)
 
     ```cpp
     Config::PayloadT<Type>
