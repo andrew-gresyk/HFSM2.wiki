@@ -1,5 +1,3 @@
-# Minimal Example
-
 ## Tests
 
 - [wiki_minimal](../blob/master/test/wiki_minimal.cpp)
