@@ -1,5 +1,3 @@
-# Feature Macros
-
 Heavy features are disabled by default to speed up builds and reduce memory footprint, and can be explicitly enabled if needed.
 
 `#define` these before `#include <hfsm2/machine.hpp>`.
