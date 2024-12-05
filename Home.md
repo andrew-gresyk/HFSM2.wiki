@@ -1,21 +1,21 @@
 # Overview
 
-- [Minimal Example](../wiki/Overview-Minimal-Example)
-- [Extended Tutorial](../wiki/Overview-Extended-Tutorial)
+- [Minimal Example](../wiki/Minimal-Example)
+- [Extended Tutorial](../wiki/Extended-Tutorial)
 
 ## Configuration
 
-- [Feature Macros](../wiki/Configuration-Feature-Macros)
-- [Instance Configuration](../wiki/Configuration-Instance)
+- [Feature Macros](../wiki/Feature-Macros)
+- [Instance Configuration](../wiki/Instance-Configuration)
 
 ## Basic Features
 
-- [Context](../wiki/Basic-Context)
-- [Transitions](../wiki/Basic-Transitions)
-- [Instance Methods](../wiki/Basic-Instance-Methods)
-- [State Methods](../wiki/Basic-State-Methods)
-- [Controls](../wiki/Basic-Controls)
-- [Logging](../wiki/Basic-Logging)
+- [Context](../wiki/Context)
+- [Transitions](../wiki/Transitions)
+- [Instance Methods](../wiki/Instance-Methods)
+- [State Methods](../wiki/State-Methods)
+- [Controls](../wiki/Controls)
+- [Logging](../wiki/Logging)
 
 ## Advanced Features
 
